@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Визионарий: карта больших идей — Neon</title>
+
+<!-- Reveal.js CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css" id="theme">
+
+<style>
+  :root {
+    --neon-cyan: #00f0ff;
+    --neon-magenta: #ff00e6;
+    --neon-purple: #a855f7;
+    --neon-pink: #ff2d95;
+    --bg-dark: #05050f;
+    --bg-mid: #0a0a1f;
+    --text: #e8e8ff;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    background: var(--bg-dark);
+    overflow: hidden;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(255, 0, 230, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, #0a0a1f 0%, #05050f 70%);
+  }
+
+  /* Neon grid overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 0, 230, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+    animation: gridMove 12s linear infinite;
+  }
+  @keyframes gridMove {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 48px 48px, 48px 48px; }
+  }
+
+  .reveal {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text);
+    z-index: 1;
+  }
+
+  /* Reserve space at bottom so nav buttons never cover content */
+  .reveal .slides {
+    padding-bottom: 90px;
+  }
+
+  .reveal h1, .reveal h2, .reveal h3 {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    text-transform: none;
+    letter-spacing: -0.5px;
+    color: #fff;
+  }
+
+  .reveal h2 {
+    font-size: 1.75em;
+    margin-bottom: 0.35em;
+    color: #fff;
+    text-shadow:
+      0 0 8px var(--neon-cyan),
+      0 0 22px rgba(0, 240, 255, 0.6),
+      0 0 40px rgba(0, 240, 255, 0.3);
+    animation: neonFlicker 4s ease-in-out infinite;
+  }
+
+  @keyframes neonFlicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+      text-shadow:
+        0 0 8px var(--neon-cyan),
+        0 0 22px rgba(0, 240, 255, 0.6),
+        0 0 40px rgba(0, 240, 255, 0.3);
+    }
+    20%, 24%, 55% {
+      text-shadow:
+        0 0 4px var(--neon-cyan),
+        0 0 10px rgba(0, 240, 255, 0.3);
+    }
+  }
+
+  .reveal .slide-subtitle {
+    font-size: 0.78em;
+    color: #9af7ff;
+    margin-top: -0.2em;
+    margin-bottom: 0.9em;
+    font-style: italic;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  }
+
+  /* Layout */
+  .slide-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    align-items: center;
+    text-align: left;
+  }
+  .slide-grid.reverse {
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  .reveal ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.4em 0;
+  }
+  .reveal ul li {
+    position: relative;
+    padding-left: 1.6em;
+    margin-bottom: 0.55em;
+    font-size: 0.72em;
+    line-height: 1.45;
+    color: #d8d8ff;
+  }
+  .reveal ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.42em;
+    width: 0.65em;
+    height: 0.65em;
+    border-radius: 50%;
+    background: var(--neon-cyan);
+    box-shadow:
+      0 0 6px var(--neon-cyan),
+      0 0 14px var(--neon-cyan),
+      0 0 24px rgba(0, 240, 255, 0.6);
+    animation: dotPulse 2s ease-in-out infinite;
+  }
+  .reveal ul li:nth-child(2)::before { background: var(--neon-magenta); box-shadow: 0 0 6px var(--neon-magenta), 0 0 14px var(--neon-magenta), 0 0 24px rgba(255, 0, 230, 0.6); animation-delay: 0.3s; }
+  .reveal ul li:nth-child(3)::before { background: var(--neon-purple); box-shadow: 0 0 6px var(--neon-purple), 0 0 14px var(--neon-purple), 0 0 24px rgba(168, 85, 247, 0.6); animation-delay: 0.6s; }
+  .reveal ul li:nth-child(4)::before { background: var(--neon-pink); box-shadow: 0 0 6px var(--neon-pink), 0 0 14px var(--neon-pink), 0 0 24px rgba(255, 45, 149, 0.6); animation-delay: 0.9s; }
+  .reveal ul li:nth-child(5)::before { background: var(--neon-cyan); animation-delay: 1.2s; }
+
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(0.85); opacity: 0.75; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  .reveal ul li strong {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.7);
+  }
+
+  .quote {
+    font-size: 0.72em;
+    color: var(--neon-magenta);
+    font-style: italic;
+    border-left: 3px solid var(--neon-magenta);
+    padding: 0.5em 0.9em;
+    margin: 0.8em 0;
+    background: rgba(255, 0, 230, 0.06);
+    border-radius: 0 8px 8px 0;
+    text-shadow: 0 0 10px rgba(255, 0, 230, 0.6);
+    box-shadow: inset 0 0 20px rgba(255, 0, 230, 0.08);
+  }
+
+  /* Visual container */
+  .visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 900px;
+  }
+
+  .visual svg {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    filter:
+      drop-shadow(0 0 12px rgba(0, 240, 255, 0.55))
+      drop-shadow(0 0 28px rgba(255, 0, 230, 0.35));
+    animation: float 4.5s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotateY(0deg); }
+    50% { transform: translateY(-12px) rotateY(6deg); }
+  }
+
+  /* Animated pulse rings */
+  .pulse-ring {
+    transform-origin: center;
+    animation: pulse 2.5s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { transform: scale(0.6); opacity: 0.9; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+
+  /* Idea dots animation */
+  .idea-dot {
+    animation: blink 2s ease-in-out infinite;
+  }
+  .idea-dot:nth-child(2) { animation-delay: 0.3s; }
+  .idea-dot:nth-child(3) { animation-delay: 0.6s; }
+  .idea-dot:nth-child(4) { animation-delay: 0.9s; }
+  @keyframes blink {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.35); }
+  }
+
+  /* Stage curtains animation */
+  .curtain {
+    animation: curtainSway 3s ease-in-out infinite;
+    transform-origin: top center;
+  }
+  @keyframes curtainSway {
+    0%, 100% { transform: skewX(0deg); }
+    50% { transform: skewX(2deg); }
+  }
+
+  /* Progress bar accent */
+  .reveal .progress {
+    color: var(--neon-cyan);
+    height: 4px;
+    box-shadow: 0 0 12px var(--neon-cyan);
+  }
+
+  /* Built-in controls styled neon */
+  .reveal .controls {
+    color: var(--neon-cyan);
+    filter: drop-shadow(0 0 6px var(--neon-cyan));
+  }
+
+  .reveal .slide-number {
+    background: rgba(5, 5, 15, 0.85);
+    color: var(--neon-cyan);
+    font-size: 12px;
+    border-radius: 6px;
+    padding: 4px 10px;
+    border: 1px solid rgba(0, 240, 255, 0.5);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+    right: 14px;
+    bottom: 14px;
+  }
+
+  /* ===== Custom nav buttons — fixed bottom-right, never over content ===== */
+  .nav-buttons {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+  }
+
+  .nav-buttons button {
+    background: rgba(5, 5, 15, 0.75);
+    border: 1.5px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s, opacity 0.2s;
+    box-shadow:
+      0 0 10px rgba(0, 240, 255, 0.5),
+      inset 0 0 12px rgba(0, 240, 255, 0.12);
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-buttons button:hover {
+    background: rgba(0, 240, 255, 0.14);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow:
+      0 0 18px var(--neon-cyan),
+      0 0 36px rgba(0, 240, 255, 0.6),
+      inset 0 0 18px rgba(0, 240, 255, 0.25);
+  }
+
+  .nav-buttons button:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  .nav-buttons button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .nav-buttons #nextBtn {
+    border-color: var(--neon-magenta);
+    color: var(--neon-magenta);
+    text-shadow: 0 0 8px rgba(255, 0, 230, 0.8);
+    box-shadow:
+      0 0 10px rgba(255, 0, 230, 0.5),
+      inset 0 0 12px rgba(255, 0, 230, 0.12);
+  }
+  .nav-buttons #nextBtn:hover {
+    background: rgba(255, 0, 230, 0.14);
+    box-shadow:
+      0 0 18px var(--neon-magenta),
+      0 0 36px rgba(255, 0, 230, 0.6),
+      inset 0 0 18px rgba(255, 0, 230, 0.25);
+  }
+
+  /* Title slide special */
+  .title-slide h1 {
+    font-size: 2.6em;
+    color: #fff;
+    margin-bottom: 0.2em;
+    text-shadow:
+      0 0 10px var(--neon-cyan),
+      0 0 26px rgba(0, 240, 255, 0.7),
+      0 0 48px rgba(0, 240, 255, 0.4),
+      0 0 70px rgba(255, 0, 230, 0.35);
+    animation: titleGlow 5s ease-in-out infinite;
+  }
+  @keyframes titleGlow {
+    0%, 100% {
+      text-shadow:
+        0 0 10px var(--neon-cyan),
+        0 0 26px rgba(0, 240, 255, 0.7),
+        0 0 48px rgba(0, 240, 255, 0.4),
+        0 0 70px rgba(255, 0, 230, 0.35);
+    }
+    50% {
+      text-shadow:
+        0 0 14px var(--neon-magenta),
+        0 0 34px rgba(255, 0, 230, 0.7),
+        0 0 60px rgba(255, 0, 230, 0.45),
+        0 0 90px rgba(0, 240, 255, 0.4);
+    }
+  }
+
+  .title-slide .subtitle {
+    font-size: 1.05em;
+    color: #b8b8ff;
+    margin-bottom: 1.2em;
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.7);
+  }
+
+  .title-visual svg {
+    max-width: 250px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(0, 240, 255, 0.08);
+    border: 1.5px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    font-size: 0.5em;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.5em;
+    text-shadow: 0 0 8px var(--neon-cyan);
+    box-shadow:
+      0 0 12px rgba(0, 240, 255, 0.5),
+      inset 0 0 12px rgba(0, 240, 255, 0.15);
+    animation: badgePulse 3s ease-in-out infinite;
+  }
+  @keyframes badgePulse {
+    0%, 100% { box-shadow: 0 0 12px rgba(0, 240, 255, 0.5), inset 0 0 12px rgba(0, 240, 255, 0.15); }
+    50% { box-shadow: 0 0 22px rgba(0, 240, 255, 0.85), inset 0 0 18px rgba(0, 240, 255, 0.25); }
+  }
+
+  /* Neon frame around each slide content */
+  .neon-frame {
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    border-radius: 16px;
+    padding: 18px 22px;
+    background: rgba(10, 10, 31, 0.55);
+    box-shadow:
+      0 0 24px rgba(0, 240, 255, 0.12),
+      inset 0 0 30px rgba(0, 240, 255, 0.04);
+    backdrop-filter: blur(4px);
+  }
+
+  @media (max-width: 700px) {
+    .slide-grid, .slide-grid.reverse {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .visual svg { max-width: 200px; }
+    .reveal h2 { font-size: 1.35em; }
+    .nav-buttons { bottom: 10px; right: 10px; gap: 6px; }
+    .nav-buttons button { padding: 7px 12px; font-size: 11px; }
+    .reveal .slides { padding-bottom: 70px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- SLIDE 1 -->
+    <section class="title-slide">
+      <div class="slide-grid">
+        <div>
+          <h1>Визионарий:<br>карта больших идей</h1>
+          <p class="subtitle">Проект ремонта небольшого актового зала</p>
+          <span class="badge">Точка А → Точка Б</span>
+          <div class="quote">«Как превратить старый зал в центр притяжения?»</div>
+        </div>
+        <div class="visual title-visual">
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f0ff"/>
+                <stop offset="100%" stop-color="#ff00e6"/>
+              </linearGradient>
+              <radialGradient id="g2">
+                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle class="pulse-ring" cx="150" cy="150" r="60" fill="none" stroke="#00f0ff" stroke-width="2"/>
+            <circle class="pulse-ring" cx="150" cy="150" r="60" fill="none" stroke="#ff00e6" stroke-width="2" style="animation-delay:0.8s"/>
+            <circle cx="150" cy="150" r="70" fill="url(#g2)"/>
+            <g transform="translate(150,140)">
+              <path d="M-28,-10 C-28,-38 28,-38 28,-10 C28,10 14,18 14,32 L-14,32 C-14,18 -28,10 -28,-10 Z" fill="url(#g1)" stroke="#fff" stroke-width="1.2" stroke-opacity="0.5"/>
+              <rect x="-14" y="34" width="28" height="7" rx="3" fill="#00f0ff"/>
+              <rect x="-11" y="44" width="22" height="5" rx="2.5" fill="#ff00e6"/>
+              <rect x="-7" y="52" width="14" height="5" rx="2.5" fill="#a855f7"/>
+            </g>
+            <circle class="idea-dot" cx="70" cy="80" r="5" fill="#00f0ff"/>
+            <circle class="idea-dot" cx="230" cy="70" r="4" fill="#ff00e6"/>
+            <circle class="idea-dot" cx="250" cy="200" r="5" fill="#a855f7"/>
+            <circle class="idea-dot" cx="60" cy="210" r="4" fill="#ff2d95"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section>
+      <div class="neon-frame">
+        <h2>Точка А: пространство, которое не работает</h2>
+        <p class="slide-subtitle">Как превратить старый зал в центр притяжения школы/вуза?</p>
+        <div class="slide-grid">
+          <div>
+            <ul>
+              <li><strong>Проблема:</strong> устаревший интерьер, плохой свет, неудобные кресла, слабая акустика</li>
+              <li><strong>Цель:</strong> современное многофункциональное пространство для мероприятий, лекций и творчества</li>
+              <li><strong>Ключевая идея:</strong> «Зал — не просто сцена, а трансформируемая площадка под любой формат»</li>
+            </ul>
+          </div>
+          <div class="visual">
+            <svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1a1a3a"/>
+                  <stop offset="100%" stop-color="#0d0d20"/>
+                </linearGradient>
+                <linearGradient id="curtainGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7a1a5a"/>
+                  <stop offset="50%" stop-color="#ff2d95"/>
+                  <stop offset="100%" stop-color="#7a1a5a"/>
+                </linearGradient>
+              </defs>
+              <rect x="30" y="30" width="240" height="150" rx="6" fill="url(#wallGrad)" stroke="#00f0ff" stroke-width="1.5" stroke-opacity="0.5"/>
+              <path d="M90,40 L100,80 L85,110" stroke="#a855f7" stroke-width="1.5" fill="none" opacity="0.7"/>
+              <path d="M200,50 L195,90 L210,120" stroke="#a855f7" stroke-width="1.5" fill="none" opacity="0.7"/>
+              <rect x="50" y="160" width="200" height="20" fill="#0a0a1f" stroke="#00f0ff" stroke-width="1.2" stroke-opacity="0.6"/>
+              <path class="curtain" d="M40,35 C60,35 70,60 65,95 C60,130 55,155 45,160 L40,160 Z" fill="url(#curtainGrad)" opacity="0.85"/>
+              <path class="curtain" d="M260,35 C240,35 230,60 235,95 C240,130 245,155 255,160 L260,160 Z" fill="url(#curtainGrad)" opacity="0.85" style="animation-delay:0.5s"/>
+              <path d="M150,190 L60,215 L60,225 L150,200 Z" fill="#ff00e6" opacity="0.25"/>
+              <circle cx="150" cy="50" r="8" fill="#222" stroke="#00f0ff" stroke-width="1.5"/>
+              <line x1="150" y1="42" x2="150" y2="30" stroke="#00f0ff" stroke-width="2"/>
+              <line x1="142" y1="50" x2="158" y2="50" stroke="#ff00e6" stroke-width="1.5" opacity="0.7"/>
+              <g fill="#15152a" stroke="#00f0ff" stroke-width="0.8" stroke-opacity="0.5">
+                <rect x="70" y="185" width="24" height="30" rx="4"/>
+                <rect x="105" y="185" width="24" height="30" rx="4"/>
+                <rect x="140" y="185" width="24" height="30" rx="4"/>
+                <rect x="175" y="185" width="24" height="30" rx="4"/>
+                <rect x="210" y="185" width="24" height="30" rx="4"/>
+              </g>
+              <circle class="idea-dot" cx="80" cy="70" r="2" fill="#00f0ff"/>
+              <circle class="idea-dot" cx="220" cy="100" r="2" fill="#ff00e6"/>
+              <circle class="idea-dot" cx="120" cy="130" r="2" fill="#a855f7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section>
+      <div class="neon-frame">
+        <h2>Карта больших идей: что меняем</h2>
+        <p class="slide-subtitle">Трансформация пространства: от идеи к визуализации</p>
+        <div class="slide-grid reverse">
+          <div class="visual">
+            <svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="newWall" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#0d1a3a"/>
+                  <stop offset="100%" stop-color="#050a1a"/>
+                </linearGradient>
+                <linearGradient id="ledGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00f0ff"/>
+                  <stop offset="50%" stop-color="#ff00e6"/>
+                  <stop offset="100%" stop-color="#00f0ff"/>
+                </linearGradient>
+                <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#ff00e6" stop-opacity="0.55"/>
+                </linearGradient>
+                <radialGradient id="spotlight" cx="50%" cy="0%" r="80%">
+                  <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect x="30" y="30" width="240" height="150" rx="6" fill="url(#newWall)" stroke="#00f0ff" stroke-width="1.5" stroke-opacity="0.7"/>
+              <g opacity="0.85">
+                <rect x="45" y="45" width="30" height="30" rx="3" fill="#00f0ff" opacity="0.22"/>
+                <rect x="80" y="45" width="30" height="30" rx="3" fill="#ff00e6" opacity="0.22"/>
+                <rect x="115" y="45" width="30" height="30" rx="3" fill="#00f0ff" opacity="0.22"/>
+                <rect x="150" y="45" width="30" height="30" rx="3" fill="#ff00e6" opacity="0.22"/>
+                <rect x="185" y="45" width="30" height="30" rx="3" fill="#00f0ff" opacity="0.22"/>
+                <rect x="220" y="45" width="30" height="30" rx="3" fill="#ff00e6" opacity="0.22"/>
+              </g>
+              <rect x="35" y="35" width="230" height="4" rx="2" fill="url(#ledGlow)">
+                <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+              </rect>
+              <rect x="90" y="85" width="120" height="70" rx="6" fill="url(#screenGrad)" stroke="#00f0ff" stroke-width="2"/>
+              <polygon points="120,110 120,140 150,125" fill="#fff" opacity="0.85">
+                <animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/>
+              </polygon>
+              <rect x="50" y="160" width="200" height="20" fill="#050a1a" stroke="#00f0ff" stroke-width="1.2" stroke-opacity="0.6"/>
+              <path d="M100,30 L70,160 L130,160 Z" fill="url(#spotlight)"/>
+              <path d="M200,30 L170,160 L230,160 Z" fill="url(#spotlight)"/>
+              <g fill="#0d1a3a" stroke="#00f0ff" stroke-width="1" stroke-opacity="0.7">
+                <rect x="65" y="185" width="26" height="32" rx="6"/>
+                <rect x="100" y="185" width="26" height="32" rx="6"/>
+                <rect x="135" y="185" width="26" height="32" rx="6"/>
+                <rect x="170" y="185" width="26" height="32" rx="6"/>
+                <rect x="205" y="185" width="26" height="32" rx="6"/>
+              </g>
+              <g stroke="#00f0ff" stroke-width="1.5" fill="none" opacity="0.8">
+                <path d="M78,210 L78,230 M72,224 L78,230 L84,224"/>
+                <path d="M148,210 L148,230 M142,224 L148,230 L154,224"/>
+                <path d="M218,210 L218,230 M212,224 L218,230 L224,224"/>
+              </g>
+              <circle class="idea-dot" cx="60" cy="60" r="3" fill="#ff00e6"/>
+              <circle class="idea-dot" cx="240" cy="80" r="3" fill="#00f0ff"/>
+              <circle class="idea-dot" cx="250" cy="170" r="3" fill="#a855f7"/>
+            </svg>
+          </div>
+          <div>
+            <ul>
+              <li><strong>Зонирование:</strong> сцена + трансформируемый зал (модульные кресла)</li>
+              <li><strong>Технологии:</strong> современный свет, звук, проектор/экран</li>
+              <li><strong>Комфорт:</strong> акустические панели, удобная мебель, доступная среда</li>
+              <li><strong>Дизайн:</strong> яркий акцентный стиль, отражающий бренд учреждения</li>
+              <li><strong>Визуализация:</strong> эскиз/коллаж «до и после»</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section>
+      <div class="neon-frame">
+        <h2>Точка Б: результат и ресурсы</h2>
+        <p class="slide-subtitle">От идеи — к воплощению</p>
+        <div class="slide-grid">
+          <div>
+            <ul>
+              <li><strong>Ожидаемый эффект:</strong> рост посещаемости мероприятий, новые форматы (кинопоказы, конференции, концерты)</li>
+              <li><strong>Этапы реализации:</strong> демонтаж → инженерия → отделка → оснащение</li>
+              <li><strong>Ресурсы и партнёры:</strong> смета, спонсоры/грант, волонтёры</li>
+            </ul>
+            <div class="quote">«Поддержите идею — дайте залу вторую жизнь»</div>
+          </div>
+          <div class="visual">
+            <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="rocketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00f0ff"/>
+                  <stop offset="100%" stop-color="#ff00e6"/>
+                </linearGradient>
+                <linearGradient id="flameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ff00e6"/>
+                  <stop offset="100%" stop-color="#ffd93d" stop-opacity="0"/>
+                </linearGradient>
+                <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="150" cy="150" r="120" fill="url(#glow)"/>
+              <g transform="translate(150,140) rotate(25)">
+                <path d="M0,-70 C25,-40 25,10 18,50 L-18,50 C-25,10 -25,-40 0,-70 Z" fill="url(#rocketGrad)" stroke="#fff" stroke-width="1.2" stroke-opacity="0.6"/>
+                <circle cx="0" cy="-15" r="12" fill="#05050f" stroke="#fff" stroke-width="2.5"/>
+                <circle cx="0" cy="-15" r="6" fill="#00f0ff" opacity="0.8">
+                  <animate attributeName="opacity" values="0.4;1;0.4" dur="1.5s" repeatCount="indefinite"/>
+                </circle>
+                <path d="M-18,20 L-38,55 L-18,48 Z" fill="#ff00e6"/>
+                <path d="M18,20 L38,55 L18,48 Z" fill="#00f0ff"/>
+                <path d="M-12,52 C-8,75 0,95 0,95 C0,95 8,75 12,52 Z" fill="url(#flameGrad)">
+                  <animate attributeName="d" values="
+                    M-12,52 C-8,75 0,95 0,95 C0,95 8,75 12,52 Z;
+                    M-12,52 C-6,80 0,105 0,105 C0,105 6,80 12,52 Z;
+                    M-12,52 C-8,75 0,95 0,95 C0,95 8,75 12,52 Z" dur="0.4s" repeatCount="indefinite"/>
+                </path>
+              </g>
+              <circle class="idea-dot" cx="60" cy="80" r="3" fill="#fff"/>
+              <circle class="idea-dot" cx="240" cy="60" r="2.5" fill="#00f0ff"/>
+              <circle class="idea-dot" cx="250" cy="220" r="3" fill="#ff00e6"/>
+              <circle class="idea-dot" cx="55" cy="230" r="2.5" fill="#a855f7"/>
+              <circle class="idea-dot" cx="200" cy="250" r="2" fill="#fff"/>
+              <circle class="idea-dot" cx="100" cy="270" r="2.5" fill="#ff2d95"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Custom navigation buttons — bottom-right corner -->
+<div class="nav-buttons">
+  <button id="prevBtn" aria-label="Предыдущий слайд">← Назад</button>
+  <button id="nextBtn" aria-label="Следующий слайд">Вперёд →</button>
+</div>
+
+<!-- Reveal.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    controls: true,
+    progress: true,
+    center: true,
+    transition: 'slide',
+    backgroundTransition: 'fade',
+    slideNumber: 'c/t',
+    width: 1100,
+    height: 700,
+    margin: 0.08,
+    minScale: 0.4,
+    maxScale: 1.4,
+    autoSlide: 0,
+    keyboard: true,
+    touch: true,
+    overview: true
+  }).then(() => {
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function updateButtons() {
+      prevBtn.disabled = Reveal.isFirstSlide();
+      nextBtn.disabled = Reveal.isLastSlide();
+    }
+
+    prevBtn.addEventListener('click', () => Reveal.prev());
+    nextBtn.addEventListener('click', () => Reveal.next());
+
+    Reveal.on('slidechanged', updateButtons);
+    Reveal.on('ready', updateButtons);
+    updateButtons();
+  });
+</script>
+</body>
+</html>
